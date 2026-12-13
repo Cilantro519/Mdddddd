@@ -1,1 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NPR Essence — Editorial Podcast Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <span class="kicker">PUBLIC RADIO INTELLIGENCE</span>
+      <h1>NPR Essence</h1>
+      <p class="subtitle">
+        Skip the linear timeline. Paste an NPR podcast <code>.mp3</code> link to surface the sharpest quotes, speaker balance, and context—with instant timestamp jump-cues.
+      </p>
 
+      <form id="analyze-form" class="url-bar">
+        <input
+          type="url"
+          id="mp3-url"
+          placeholder="Paste direct NPR .mp3 URL (or click 'Load Sample Episode' to test)"
+          required
+        />
+        <button type="submit" id="analyze-btn">Analyze Audio</button>
+        <button type="button" id="sample-btn" class="secondary-btn">Load Sample Episode</button>
+      </form>
+      <p id="status-msg" class="status-msg" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <main class="container" id="results-area">
+    <!-- Sticky Audio Player -->
+    <section class="player-bar" aria-label="Episode Audio Player">
+      <div class="player-meta">
+        <strong id="episode-title">Select or analyze an NPR episode</strong>
+        <span id="now-playing-cue">Click any timestamp below to jump straight to that moment</span>
+      </div>
+      <audio id="audio-player" controls preload="metadata"></audio>
+    </section>
+
+    <!-- 1. Editorial Essence (Leads with Meaning, not Chronology) -->
+    <section class="essence-box">
+      <span class="section-tag">WHY THIS EPISODE MATTERS</span>
+      <h2 id="core-thesis">The Core Takeaway</h2>
+      <p id="episode-context">
+        Load an episode above to extract its central argument, key context, and notable quotes.
+      </p>
+    </section>
+
+    <!-- 2. High-Impact Quotes with Context Beneath -->
+    <section class="quotes-section">
+      <div class="section-header">
+        <h2>Standout Quotes & Context</h2>
+        <span class="helper-text">Ranked by editorial significance, not broadcast order</span>
+      </div>
+      <div id="quotes-list" class="quotes-grid"></div>
+    </section>
+
+    <!-- 3. Guest Speakers & Over-Quoting / Source Balance Check -->
+    <section class="speakers-section">
+      <div class="section-header">
+        <h2>Guest Speakers & Voice Balance</h2>
+        <span class="helper-text">Tracks who drives the conversation and flags over-reliance on a single source</span>
+      </div>
+      <div id="overquote-alert" class="alert-banner hidden"></div>
+      <div id="speakers-list" class="speakers-grid"></div>
+    </section>
+
+    <!-- 4. Key Turning Points (Non-linear Moments) -->
+    <section class="moments-section">
+      <div class="section-header">
+        <h2>Pivotal Moments</h2>
+        <span class="helper-text">Jump directly to shifts in evidence, disagreement, or stakes</span>
+      </div>
+      <div id="moments-list" class="moments-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
