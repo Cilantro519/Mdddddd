@@ -1,1 +1,264 @@
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --ink: #181818;
+  --muted: #595959;
+  --border: #dcdad3;
+  --npr-red: #d62021;
+  --npr-blue: #2b59c3;
+  --warn-bg: #fff5e6;
+  --warn-border: #d97706;
+}
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-header {
+  background: #141414;
+  color: #ffffff;
+  padding: 36px 0 32px;
+  border-bottom: 4px solid var(--npr-red);
+}
+
+.kicker {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ff6b6b;
+}
+
+.site-header h1 {
+  margin: 6px 0 10px;
+  font-size: 2.3rem;
+}
+
+.subtitle {
+  max-width: 700px;
+  color: #d6d6d6;
+  margin-bottom: 20px;
+}
+
+.url-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.url-bar input {
+  flex: 1 1 360px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 1px solid #444;
+  border-radius: 4px;
+}
+
+button {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background: var(--npr-red);
+  color: #fff;
+}
+
+button:hover {
+  opacity: 0.92;
+}
+
+.secondary-btn {
+  background: #2f2f2f;
+  border: 1px solid #555;
+}
+
+.status-msg {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  color: #ffd166;
+}
+
+.player-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--npr-blue);
+  padding: 14px 18px;
+  margin: 24px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.player-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.player-meta span {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+audio {
+  width: 340px;
+  max-width: 100%;
+}
+
+.essence-box {
+  background: var(--surface);
+  border-left: 5px solid var(--npr-red);
+  padding: 22px 24px;
+  margin-bottom: 32px;
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-tag {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--npr-red);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 6px;
+  margin: 32px 0 16px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.helper-text {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.quotes-grid,
+.speakers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.quote-card,
+.speaker-card,
+.moment-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 4px;
+}
+
+.quote-text {
+  font-size: 1.12rem;
+  font-style: italic;
+  margin: 0 0 12px;
+}
+
+.quote-attribution {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.quote-context {
+  background: #f2f1ed;
+  padding: 10px 12px;
+  border-left: 3px solid var(--npr-blue);
+  font-size: 0.92rem;
+  color: #2b2b2b;
+}
+
+.timestamp-btn {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  background: var(--npr-blue);
+  color: #fff;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.alert-banner {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-left: 5px solid var(--warn-border);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.92rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.speaker-badge {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #eceae4;
+  margin-top: 6px;
+}
+
+.speaker-badge.overquoted {
+  background: #fde2e2;
+  color: #9b1c1c;
+}
+
+.moments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.moment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
